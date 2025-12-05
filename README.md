@@ -83,10 +83,11 @@ Make sure to implement tests — failing to do so will result in disqualificatio
 - No payment gateway implementation; focus is on cart total calculation
 - Inventory of the products is stored centrally and updated in real-time
 
+# System Architecture
+
 <details>
 <summary>System Architecture</summary>
 
-# System Architecture
 ![View SVG](architecture/SystemArchitecture.svg)
 
 ## Services
@@ -113,7 +114,7 @@ Make sure to implement tests — failing to do so will result in disqualificatio
   - Exposes REST APIs for client CRUD operations
   - Stores client information in H2 database
 - product-service
-  - Exposes `/products/**`
+  - Exposes `/products/**` and `/cart/**` service
 
 ## JWT Token Contents
 - Standard Claims
@@ -154,9 +155,17 @@ Make sure to implement tests — failing to do so will result in disqualificatio
 📧 [Chandan Ray](mailto:chandan.ray@capco.com)
 
 # Run Book
-1. Clone the repository: `git clone https://github.com/chandan-capco/productSales.git`
-2. Navigate to the project directory: `cd productSales`
+1. Clone the repository: 
+    - SSH:   `git clone git@github.com:capco-technical-assignment/online-product-sales.git`
+    - Https: `git clone https://github.com/capco-technical-assignment/online-product-sales.git`
+2. Move inside the local repository: `cd online-product-sales`
+2. Run command `git submodule update --init --recursive`
 3. Build the project: `mvn clean install`
-4. Run the application: `mvn spring-boot:run`
-5. Access the application at `http://localhost:8080`
-6. Use Swagger UI for API exploration: `http://localhost:8080/swagger-ui.html`
+4. Run the application: 
+   - `mvn -pl client spring-boot:run`
+   - `mvn -pl gateway spring-boot:run`
+   - `mvn -pl ProductSales spring-boot:run`
+5. Access the application at 
+   - Gateway -> `http://localhost:8080`
+   - Client -> `http://localhost:8081`
+   - Product -> `http://localhost:8082`

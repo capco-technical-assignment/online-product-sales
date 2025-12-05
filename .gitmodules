@@ -1,0 +1,9 @@
+[submodule "gateway"]
+	path = gateway
+	url = ../gateway.git
+[submodule "client"]
+	path = client
+	url = ../client.git
+[submodule "product"]
+	path = product
+	url = ../product.git
