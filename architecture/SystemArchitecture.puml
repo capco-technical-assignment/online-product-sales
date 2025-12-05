@@ -1,0 +1,37 @@
+@startuml
+'https://plantuml.com/component-diagram
+
+title High-Level Architecture Diagram
+
+skinparam componentStyle rectangle
+
+actor "\t   User\n(Browser / Frontend)" as User
+
+package "Auth Server" {
+  [Keycloak]
+}
+
+package "Backend API" {
+  [API Gateway] as Api
+}
+
+package "Resource Services" {
+  [Client Service] as ClientService
+  [Product, Cart & Inventory Service] as ProductService
+}
+
+package "Databases" {
+  database "Client DB" as ClientDB
+  database "Product DB" as ProductDB
+}
+
+User --> Keycloak : Login via OIDC/OAuth2
+User --> Api : REST calls\n(with Bearer JWT)
+
+Api --> ClientService
+Api --> ProductService
+
+ClientService --> ClientDB
+ProductService --> ProductDB
+
+@enduml

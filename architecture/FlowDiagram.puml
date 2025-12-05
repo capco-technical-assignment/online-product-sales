@@ -1,0 +1,35 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber
+
+== Login ==
+User -> Auth : Submit credentials
+Auth --> User : ID Token + Access Token (JWT)\n(redirect back to frontend)
+
+== View Products ==
+User -> Gateway : GET /api/products\nAuthorization: Bearer JWT
+Gateway -> Auth : Validate JWT (public key / introspection)
+Gateway -> ProductService : listProducts()
+ProductService --> Gateway : product list
+Gateway --> User : 200 OK + products JSON
+
+== Add Item to Cart ==
+User -> Gateway : POST /api/carts/{cartId}/items\nAuthorization: Bearer JWT
+Gateway -> Auth : Verify JWT (signature, expiry)
+'Gateway -> ClientService : getClient(userId from JWT)
+'ClientService --> Gateway : client info
+Gateway --> ProductService : POST
+Gateway -> PricingService : getPrice(client, productId)
+PricingService -> ClientService : (if needed) fetch client details
+PricingService -> ProductService : getProduct(productId)
+ProductService --> PricingService : product info
+PricingService --> Gateway : price in EUR
+
+Gateway -> InventoryService : checkAvailability(productId, qty)
+InventoryService --> Gateway : available / not available
+
+Gateway -> CartService : addOrUpdateItem(cartId, productId, qty, unitPrice)
+CartService --> Gateway : updated cart
+Gateway --> User : 200 OK + updated cart JSON
+@enduml
